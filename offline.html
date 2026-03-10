@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iZJUers轻首页</title>
+    <style>
+        @font-face {
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 300 600;
+            font-display: swap;
+            src: local('Inter');
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --text-primary: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f5f7;
+            --border-color: #d2d2d7;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not(.dark-mode):not(.light-mode) {
+                --text-primary: #f5f5f7;
+                --text-secondary: #a1a1a6;
+                --bg-primary: #1d1d1f;
+                --bg-secondary: #000000;
+                --border-color: #3a3a3c;
+            }
+        }
+
+        :root.dark-mode {
+            --text-primary: #f5f5f7;
+            --text-secondary: #a1a1a6;
+            --bg-primary: #1d1d1f;
+            --bg-secondary: #000000;
+            --border-color: #3a3a3c;
+        }
+
+        :root.light-mode {
+            --text-primary: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f5f7;
+            --border-color: #d2d2d7;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f5f5f7;
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not(.dark-mode):not(.light-mode) body {
+                background-color: #1d1d1f;
+            }
+        }
+
+        :root.dark-mode body {
+            background-color: #1d1d1f;
+        }
+
+        :root.light-mode body {
+            background-color: #f5f5f7;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            padding: 48px 0 32px;
+            text-align: center;
+        }
+
+        .lang-switch {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            font-size: 14px;
+        }
+
+        .lang-switch a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .lang-switch a.active {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .lang-switch a:hover {
+            color: var(--primary);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #000000;
+            letter-spacing: -0.5px;
+            text-shadow: 
+                0 2px 4px rgba(0, 0, 0, 0.1),
+                0 8px 16px rgba(0, 0, 0, 0.08),
+                0 0 30px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.02), transparent);
+            z-index: -1;
+            filter: blur(8px);
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Search */
+        .search-section {
+            margin-bottom: 48px;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto 24px;
+            display: flex;
+            background: var(--bg-primary);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .search-box:focus-within {
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .search-select {
+            padding: 16px 20px;
+            border: none;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 14px;
+            border-right: 1px solid var(--border-color);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 16px 24px;
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 16px;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .search-btn {
+            padding: 16px 32px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .quick-links {
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .quick-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin: 0 12px;
+            transition: var(--transition);
+        }
+
+        .quick-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Categories */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .category {
+            background: var(--bg-primary);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .category:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .category h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .link-item {
+            display: block;
+            padding: 10px 12px;
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: var(--transition);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            position: relative;
+        }
+
+        .link-item:hover::after {
+            content: attr(title);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+            z-index: 1000;
+            margin-bottom: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .link-item:hover::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: var(--text-primary);
+            z-index: 1001;
+            margin-bottom: 3px;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .link-item:hover::after,
+        .link-item:hover::before {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .link-item:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateX(2px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 32px 0;
+            color: var(--text-secondary);
+            font-size: 14px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 48px;
+        }
+
+        .footer-contact {
+            margin-top: 8px;
+            font-size: 13px;
+        }
+
+        .footer-contact a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .footer-contact a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+                text-shadow: 
+                    0 1px 2px rgba(0, 0, 0, 0.1),
+                    0 4px 8px rgba(0, 0, 0, 0.08);
+            }
+
+            .categories {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-select {
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .lang-switch {
+                position: static;
+                margin-bottom: 24px;
+                text-align: center;
+            }
+
+            .links-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .link-item:hover::after,
+            .link-item:hover::before {
+                display: none;
+            }
+
+            .quick-links {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .quick-links a {
+                margin: 0;
+                white-space: nowrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+                text-shadow: 
+                    0 1px 2px rgba(0, 0, 0, 0.1),
+                    0 3px 6px rgba(0, 0, 0, 0.08);
+            }
+
+            header {
+                padding: 32px 0 24px;
+            }
+
+            .category {
+                padding: 16px;
+            }
+
+            .links-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .link-item {
+                font-size: 15px;
+                padding: 12px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="lang-switch">
+            <a href="#" id="lang-zh" class="active">中文</a> | 
+            <a href="#" id="lang-en">English</a> |
+            <a href="#" id="theme-toggle">🌙</a>
+        </div>
+
+        <header>
+            <h1 id="site-title">iZJUers轻首页</h1>
+
+        </header>
+
+        <section class="search-section">
+            <div class="search-box">
+                <select id="engine-select" class="search-select">
+                    <option value="https://www.baidu.com/s?wd=">百度</option>
+                    <option value="https://www.google.com/search?q=">谷歌</option>
+                    <option value="https://cn.bing.com/search?q=">必应</option>
+                    <option value="https://scholar.google.com/scholar?q=">学术</option>
+                </select>
+                <input type="text" id="search-input" class="search-input" placeholder="输入关键词搜索...">
+                <button class="search-btn" id="search-btn">搜索</button>
+            </div>
+            <div class="quick-links">
+                <a target="_blank" href="https://learn.intl.zju.edu.cn" id="quick-bb" title="Blackboard">Blackboard</a>
+                <a target="_blank" href="https://ibooking.intl.zju.edu.cn" id="quick-hysyy" title="会议室预约">会议室预约</a>
+                <a target="_blank" href="https://scrsprd.zju.edu.cn" id="quick-ps" title="PeopleSoft">PeopleSoft</a>
+                <a target="_blank" href="https://print.intl.zju.edu.cn" id="quick-ydayin" title="云打印">云打印</a>
+            </div>
+        </section>
+
+        <section class="categories">
+            <!-- 浙大教学 -->
+            <div class="category">
+                <h2 id="cat-jiaoxue">浙大 · 教学</h2>
+                <div class="links-grid">
+                    <a target="_blank" href="https://courses.zju.edu.cn/user/index" class="link-item" id="link-xzzd" title="学在浙大">学在浙大</a>
+                    <a target="_blank" href="https://zdbk.zju.edu.cn/" class="link-item" id="link-jwwb" title="校务网(本)">校务网(本)</a>
+                    <a target="_blank" href="https://yjsy.zju.edu.cn/" class="link-item" id="link-jwwy" title="校务网(研)">校务网(研)</a>
+                    <a target="_blank" href="https://person.zju.edu.cn/" class="link-item" id="link-jsxxcx" title="教师信息查询">教师信息查询</a>
+                    <a target="_blank" href="https://libweb.zju.edu.cn/" class="link-item" id="link-tsg" title="浙大图书馆">浙大图书馆</a>
+                    <a target="_blank" href="https://zjuers.com/welcome/" class="link-item" id="link-xsbd" title="新生宝典">新生宝典</a>
+                    <a target="_blank" href="https://learn.intl.zju.edu.cn" class="link-item" id="link-blackboard" title="Blackboard">Blackboard</a>
+                    <a target="_blank" href="https://scrsprd.zju.edu.cn" class="link-item" id="link-peoplesoft" title="PeopleSoft">PeopleSoft</a>
+                    <a target="_blank" href="https://www.intl.zju.edu.cn/my-zju/zh-hans/students" class="link-item" id="link-myzju" title="myZJU">myZJU</a>
+                </div>
+            </div>
+
+            <!-- 国际校区 -->
+            <div class="category">
+                <h2 id="cat-guoji">国际校区</h2>
+                <div class="links-grid">
+                    <a target="_blank" href="https://www.intl.zju.edu.cn" class="link-item" id="link-zjgj" title="浙大国际">浙大国际</a>
+                    <a target="_blank" href="https://zje.zju.edu.cn" class="link-item" id="link-zje" title="ZJE">ZJE</a>
+                    <a target="_blank" href="https://zjui.intl.zju.edu.cn" class="link-item" id="link-zjui" title="ZJUI">ZJUI</a>
+                    <a target="_blank" href="https://zibs.zju.edu.cn/main.htm" class="link-item" id="link-zibs" title="ZIBS">ZIBS</a>
+                    <a target="_blank" href="https://flow.intl.zju.edu.cn" class="link-item" id="link-gzt" title="工作台">工作台</a>
+                    <a target="_blank" href="https://www.ed.ac.uk" class="link-item" id="link-ed" title="爱丁堡大学">爱丁堡大学</a>
+                    <a target="_blank" href="https://illinois.edu" class="link-item" id="link-uiuc" title="UIUC">UIUC</a>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+            </div>
+
+            <!-- 信息化服务 -->
+            <div class="category">
+                <h2 id="cat-xinxihua">浙大 · 信息化服务</h2>
+                <div class="links-grid">
+                    <a target="_blank" href="https://vpn.zju.edu.cn/" class="link-item" id="link-rvpn" title="RVPN">RVPN</a>
+                    <a target="_blank" href="https://webvpn.zju.edu.cn/" class="link-item" id="link-webvpn" title="WebVPN">WebVPN</a>
+                    <a target="_blank" href="https://xwfw.zju.edu.cn/" class="link-item" id="link-xwfw" title="校务服务网">校务服务网</a>
+                    <a target="_blank" href="https://mirrors.zju.edu.cn/" class="link-item" id="link-kyjx" title="开源镜像站">开源镜像站</a>
+                    <div></div>
+                    <div></div>
+                </div>
+            </div>
+
+            <!-- 学术资源 -->
+            <div class="category">
+                <h2 id="cat-xueshu">学术资源</h2>
+                <div class="links-grid">
+                    <a target="_blank" href="https://www.cnki.net/" class="link-item" id="link-cnki" title="中国知网">中国知网</a>
+                    <a target="_blank" href="https://pubmed.ncbi.nlm.nih.gov/" class="link-item" id="link-pubmed" title="PubMed">PubMed</a>
+                    <a target="_blank" href="https://scholar.google.com/" class="link-item" id="link-ggxs" title="谷歌学术">谷歌学术</a>
+                    <a target="_blank" href="https://github.com/" class="link-item" id="link-github" title="Github">Github</a>
+                    <div></div>
+                    <div></div>
+                </div>
+            </div>
+
+            <!-- 浙大生活 -->
+            <div class="category">
+                <h2 id="cat-shenghuo">浙大 · 生活</h2>
+                <div class="links-grid">
+                    <a target="_blank" href="https://www.cc98.org/" class="link-item" id="link-cc98" title="CC98论坛">CC98论坛</a>
+                    <a target="_blank" href="https://www.duoduo.link/" class="link-item" id="link-ddxyq" title="朵朵校友圈">朵朵校友圈</a>
+                    <a target="_blank" href="http://www.life.zju.edu.cn/_web/_apps/lightapp/busQuery/mobile/app/pub/index.html" class="link-item" id="link-cccx" title="班车查询">班车查询</a>
+                    <a target="_blank" href="https://cwcx.zju.edu.cn/WFManager/login.jsp" class="link-item" id="link-jcc" title="计财处">计财处</a>
+                    <a target="_blank" href="https://map.zju.edu.cn" class="link-item" id="link-xydt" title="校园地图">校园地图</a>
+                    <div></div>
+                </div>
+            </div>
+
+            <!-- 实用工具 -->
+            <div class="category">
+                <h2 id="cat-gongju">实用工具</h2>
+                <div class="links-grid">
+                    <a target="_blank" href="https://tool.browser.qq.com/" class="link-item" id="link-zxgjx" title="在线工具箱">在线工具箱</a>
+                    <a target="_blank" href="https://cli.im/text" class="link-item" id="link-ewmsc" title="二维码生成">二维码生成</a>
+                    <a target="_blank" href="https://convertio.co/zh/" class="link-item" id="link-gszh" title="格式转换">格式转换</a>
+                    <a target="_blank" href="https://www.iloveimg.com/zh-cn" class="link-item" id="link-tpbj" title="图片编辑">图片编辑</a>
+                    <a target="_blank" href="https://print.intl.zju.edu.cn" class="link-item" id="link-ydayin" title="云打印">云打印</a>
+                    <a target="_blank" href="https://chat.openai.com" class="link-item" id="link-chatgpt" title="ChatGPT">ChatGPT</a>
+                    <a target="_blank" href="https://gemini.google.com" class="link-item" id="link-gemini" title="Gemini">Gemini</a>
+                    <div></div>
+                    <div></div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p class="footer-contact">Built by Chenming & community. For suggestions or questions, please contact us: <a target="_blank" href="mailto:chenming.24@intl.zju.edu.cn">chenming.24@intl.zju.edu.cn</a></p>
+        </footer>
+    </div>
+
+    <script>
+        // 搜索功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 多语言配置
+            const translations = {
+                'zh': {
+                    'site-title': 'iZJUers轻首页',
+                    'cat-jiaoxue': '浙大 · 教学',
+                    'cat-guoji': '国际校区',
+                    'cat-xinxihua': '浙大 · 信息化服务',
+                    'cat-shenghuo': '浙大 · 生活',
+                    'cat-xueshu': '学术资源',
+                    'cat-gongju': '实用工具',
+                    'search-placeholder': '输入关键词搜索...',
+                    'search-btn': '搜索',
+                    'link-xzzd': '学在浙大',
+                    'link-jwwb': '校务网(本)',
+                    'link-jwwy': '校务网(研)',
+                    'link-jsxxcx': '教师信息查询',
+                    'link-tsg': '浙大图书馆',
+                    'link-xsbd': '新生宝典',
+                    'link-zjgj': '浙大国际',
+                    'link-zje': 'ZJE',
+                    'link-zjui': 'ZJUI',
+                    'link-zibs': 'ZIBS',
+                    'link-peoplesoft': 'PeopleSoft',
+                    'link-myzju': 'myZJU',
+                    'link-blackboard': 'Blackboard',
+                    'link-gzt': '工作台',
+                    'link-hysyy': '会议室预约',
+                    'link-ed': '爱丁堡大学',
+                    'link-uiuc': 'UIUC',
+                    'link-rvpn': 'RVPN',
+                    'link-webvpn': 'WebVPN',
+                    'link-xwfw': '校务服务网',
+                    'link-kyjx': '开源镜像站',
+                    'link-cc98': 'CC98论坛',
+                    'link-ddxyq': '朵朵校友圈',
+                    'link-cccx': '班车查询',
+                    'link-jcc': '计财处',
+                    'link-xydt': '校园地图',
+                    'link-cnki': '中国知网',
+                    'link-pubmed': 'PubMed',
+                    'link-ggxs': '谷歌学术',
+                    'link-github': 'Github',
+                    'link-zxgjx': '在线工具箱',
+                    'link-ewmsc': '二维码生成',
+                    'link-gszh': '格式转换',
+                    'link-tpbj': '图片编辑',
+                    'link-ydayin': '云打印',
+                    'link-chatgpt': 'ChatGPT',
+                    'link-gemini': 'Gemini',
+                    'quick-bb': 'Blackboard',
+                    'quick-hysyy': '会议室预约',
+                    'quick-ps': 'PeopleSoft',
+                    'quick-ydayin': '云打印'
+                },
+                'en': {
+                    'site-title': 'iZJUers Homepage',
+                    'cat-jiaoxue': 'ZJU · Academic',
+                    'cat-guoji': 'International Campus',
+                    'cat-xinxihua': 'ZJU · IT Services',
+                    'cat-shenghuo': 'ZJU · Life',
+                    'cat-xueshu': 'Academic Resources',
+                    'cat-gongju': 'Tools',
+                    'search-placeholder': 'Enter keywords to search...',
+                    'search-btn': 'Search',
+                    'link-xzzd': 'Learn at ZJU',
+                    'link-jwwb': 'UG Academic Affairs',
+                    'link-jwwy': 'PG Academic Affairs',
+                    'link-jsxxcx': 'Faculty Directory',
+                    'link-tsg': 'ZJU Library',
+                    'link-xsbd': 'New Student Guide',
+                    'link-zjgj': 'ZJU International',
+                    'link-zje': 'ZJE Institute',
+                    'link-zjui': 'ZJUI Institute',
+                    'link-zibs': 'ZIBS Business School',
+                    'link-peoplesoft': 'PeopleSoft',
+                    'link-myzju': 'myZJU Portal',
+                    'link-blackboard': 'Blackboard',
+                    'link-gzt': 'Workflow',
+                    'link-hysyy': 'Room Booking',
+                    'link-ed': 'University of Edinburgh',
+                    'link-uiuc': 'UIUC',
+                    'link-rvpn': 'RVPN',
+                    'link-webvpn': 'WebVPN',
+                    'link-xwfw': 'Campus Services',
+                    'link-kyjx': 'Open Source Mirror',
+                    'link-cc98': 'CC98 Forum',
+                    'link-ddxyq': 'Duoduo Community',
+                    'link-cccx': 'Shuttle Bus',
+                    'link-jcc': 'Finance Office',
+                    'link-xydt': 'Campus Map',
+                    'link-cnki': 'CNKI',
+                    'link-pubmed': 'PubMed',
+                    'link-ggxs': 'Google Scholar',
+                    'link-github': 'GitHub',
+                    'link-zxgjx': 'Online Tools',
+                    'link-ewmsc': 'QR Code Generator',
+                    'link-gszh': 'File Converter',
+                    'link-tpbj': 'Image Editor',
+                    'link-ydayin': 'Cloud Print',
+                    'link-chatgpt': 'ChatGPT',
+                    'link-gemini': 'Gemini',
+                    'quick-bb': 'Blackboard',
+                    'quick-hysyy': 'Room Booking',
+                    'quick-ps': 'PeopleSoft',
+                    'quick-ydayin': 'Cloud Print'
+                }
+            };
+
+            // 搜索功能
+            const searchBtn = document.getElementById('search-btn');
+            const searchInput = document.getElementById('search-input');
+            const engineSelect = document.getElementById('engine-select');
+
+            function performSearch() {
+                const engine = engineSelect.value;
+                const keyword = searchInput.value.trim();
+                if (keyword) {
+                    window.open(engine + encodeURIComponent(keyword), '_blank');
+                }
+            }
+
+            searchBtn.addEventListener('click', performSearch);
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+
+            // 语言切换
+            const langZh = document.getElementById('lang-zh');
+            const langEn = document.getElementById('lang-en');
+
+            function switchLanguage(lang) {
+                // 更新按钮状态
+                langZh.classList.remove('active');
+                langEn.classList.remove('active');
+                document.getElementById('lang-' + lang).classList.add('active');
+
+                // 更新内容
+                for (const [id, text] of Object.entries(translations[lang])) {
+                    const element = document.getElementById(id);
+                    if (element) {
+                        if (id === 'search-placeholder') {
+                            searchInput.placeholder = text;
+                        } else if (id === 'search-btn') {
+                            element.textContent = text;
+                        } else {
+                            element.textContent = text;
+                            // 更新title属性以支持悬停显示完整名称
+                            if (element.classList.contains('link-item') || id.startsWith('quick-')) {
+                                element.setAttribute('title', text);
+                            }
+                        }
+                    }
+                }
+
+                // 保存到本地存储
+                localStorage.setItem('preferred-language', lang);
+            }
+
+            langZh.addEventListener('click', function(e) {
+                e.preventDefault();
+                switchLanguage('zh');
+            });
+
+            langEn.addEventListener('click', function(e) {
+                e.preventDefault();
+                switchLanguage('en');
+            });
+
+            // 加载保存的语言
+            const savedLang = localStorage.getItem('preferred-language') || 'zh';
+            switchLanguage(savedLang);
+
+            // 快捷键：Ctrl+K 聚焦搜索框
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === 'k') {
+                    e.preventDefault();
+                    searchInput.focus();
+                }
+            });
+
+            // 主题切换功能
+            const themeToggle = document.getElementById('theme-toggle');
+            let currentTheme = localStorage.getItem('theme') || 'auto';
+
+            function setTheme(theme) {
+                currentTheme = theme;
+                localStorage.setItem('theme', theme);
+                
+                if (theme === 'dark') {
+                    document.documentElement.classList.add('dark-mode');
+                    themeToggle.textContent = '☀️';
+                } else if (theme === 'light') {
+                    document.documentElement.classList.remove('dark-mode');
+                    themeToggle.textContent = '🌙';
+                } else { // auto
+                    document.documentElement.classList.remove('dark-mode');
+                    themeToggle.textContent = '🌓';
+                }
+            }
+
+            themeToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (currentTheme === 'auto') {
+                    setTheme('light');
+                } else if (currentTheme === 'light') {
+                    setTheme('dark');
+                } else {
+                    setTheme('auto');
+                }
+            });
+
+            // 初始化主题
+            setTheme(currentTheme);
+        });
+    </script>
+</body>
+</html>
